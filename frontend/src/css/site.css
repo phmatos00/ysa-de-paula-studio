@@ -28,7 +28,7 @@
     overflow: hidden;
 }
 .hero { gap: clamp(32px, 5vw, 80px); }
-.hero .conteudo { max-width: 640px; position: relative; z-index: 1; flex: 1; }
+.hero .conteudo { max-width: 640px; position: relative; z-index: 2; flex: 1; }
 .hero .sobretitulo { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--dourado); margin-bottom: 22px; }
 .hero h1 { font-size: clamp(44px, 7vw, 84px); font-weight: 500; line-height: 1; margin-bottom: 24px; }
 .hero h1 em { color: var(--dourado); font-weight: 500; }
@@ -39,20 +39,32 @@
 .hero .botao.claro:hover { border-color: var(--dourado); color: var(--dourado); }
 .hero .ornamento-grande { position: absolute; right: -40px; bottom: 6%; width: min(56vw, 640px); opacity: .5; }
 
-/* retrato da Ysa em moldura de arco, com o nome dela embaixo */
-.retrato { position: relative; margin: 0 2vw 0 0; flex: 0 0 auto; width: min(34vw, 400px); z-index: 1; }
+/* foto da Ysa ocupando todo o lado direito; as bordas esquerda e de baixo se dissolvem no fundo escuro */
+.retrato {
+    position: absolute; top: 0; right: 0; bottom: 0; width: 56%; margin: 0; z-index: 1;
+}
 .retrato img {
-    display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 20%;
-    border-radius: 999px 999px 28px 28px;
-    border: 1px solid rgba(196, 162, 127, .55);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, .45), 0 0 0 10px rgba(196, 162, 127, .07);
+    display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 42%), linear-gradient(to top, transparent 0%, #000 34%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0%, #000 42%), linear-gradient(to top, transparent 0%, #000 34%);
+    mask-composite: intersect;
 }
+/* escurece só o alto da foto, para o menu continuar legível sobre o fundo claro do studio */
+.retrato::after {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 150px; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(42, 32, 35, .55), transparent);
+}
+/* nome direto sobre a foto, sem caixa */
 .retrato figcaption {
-    position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); white-space: nowrap;
-    background: var(--superficie); color: var(--texto); border-radius: 999px; padding: 10px 22px;
-    box-shadow: var(--sombra-forte); font-family: var(--serif); font-size: 20px; font-weight: 600; text-align: center;
+    position: absolute; right: clamp(24px, 5vw, 64px); bottom: 13%; z-index: 1; text-align: right;
+    font-family: var(--serif); font-size: clamp(30px, 3.2vw, 44px); font-weight: 600; font-style: italic; line-height: 1;
+    color: #fff; text-shadow: 0 2px 18px rgba(20, 12, 15, .55);
 }
-.retrato figcaption small { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--acento); font-weight: 700; }
+.retrato figcaption small {
+    display: block; margin-top: 10px; font-family: var(--sans); font-style: normal; font-size: 11px; font-weight: 700;
+    letter-spacing: .34em; text-transform: uppercase; color: var(--dourado-claro);
+}
 
 .secao { padding: 96px clamp(16px, 5vw, 64px); max-width: 1180px; margin: 0 auto; }
 .secao .titulo-secao { text-align: center; margin-bottom: 52px; }
@@ -117,11 +129,22 @@ a.servico:hover .clique-agendar, a.servico:focus-visible .clique-agendar { backg
     .topo-site nav a:not(.botao) { display: none; }
     .hero { min-height: 88vh; }
     .hero .ornamento-grande { width: 90vw; opacity: .3; }
-    /* no celular o retrato fica menor e em cima, para o título e o botão de agendar aparecerem logo na primeira tela */
-    .hero { flex-direction: column-reverse; align-items: stretch; padding-top: 104px; }
-    .retrato { width: min(58vw, 230px); align-self: center; margin: 0 0 34px; }
-    .retrato img { aspect-ratio: 4 / 5; }
-    .retrato figcaption { font-size: 16px; padding: 8px 18px; bottom: -18px; }
+    /* no celular a foto fica no alto, de lado a lado, e se dissolve para baixo até o título e o botão de agendar */
+    .hero { flex-direction: column; align-items: stretch; justify-content: flex-end; padding-top: 0; padding-bottom: 48px; gap: 24px; }
+    .retrato { order: -1; position: relative; inset: auto; width: auto; height: 52vh; min-height: 300px; max-height: 520px; margin: 0 calc(-1 * clamp(16px, 5vw, 64px)) -64px; }
+    .retrato::after { height: 130px; background: linear-gradient(to bottom, rgba(42, 32, 35, .8), transparent); }
+    .retrato img {
+        object-position: center 22%;
+        -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 45%);
+        mask-image: linear-gradient(to top, transparent 0%, #000 45%);
+    }
+    .retrato figcaption { left: 0; right: 0; bottom: 78px; text-align: center; font-size: 30px; }
+    .hero .sobretitulo { font-size: 10.5px; letter-spacing: .24em; margin-bottom: 14px; }
+    .hero h1 { font-size: 42px; margin-bottom: 14px; }
+    .hero p { font-size: 15px; line-height: 1.55; margin-bottom: 24px; }
+    .retrato figcaption small { margin-top: 8px; font-size: 10px; }
+    .hero .conteudo { flex: 0 0 auto; }
+    .hero .ornamento-grande { display: none; }
     .secao { padding: 64px 16px; }
 }
 
